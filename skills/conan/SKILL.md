@@ -20,7 +20,10 @@ For anything else, read the documentation index at https://docs.conan.io/2/llms.
 ## Before the first command
 
 1. Check the version with `conan --version`. This skill needs Conan 2.5 or later, and marks the features that need a newer one. If the installed Conan is older, ask the user before upgrading it, because upgrading from Conan 1 also means migrating the project. Otherwise, do not upgrade it.
-2. If Conan is missing, install the version that the project pins, in its virtual environment if it has one. If there is no pin, use `pipx install conan` or `uv tool install conan`. If neither is available, create a virtual environment with `python3 -m venv` and run `pip install conan` in it. If that fails too, for example because `ensurepip` is missing, download the executable for the platform from the latest release in https://github.com/conan-io/conan/releases, such as `conan-<version>-linux-x86_64.tgz` or `conan-<version>-windows-x86_64.zip`, check it against the `<version>-SHA-256.txt` file of the release, extract it into a folder of the user and add its `bin` folder to `PATH`. It does not need Python.
+2. If Conan is missing, install it:
+   - If the project pins a version, install that one, in its virtual environment if it has one.
+   - Otherwise, use `pipx install conan` or `uv tool install conan`, or run `pip install conan` in a virtual environment created with `python3 -m venv`.
+   - If none of these works, for example because `pip` or `ensurepip` is missing, install the executable, which does not need Python. Download the one for the platform from the latest release in https://github.com/conan-io/conan/releases, such as `conan-<version>-linux-x86_64.tgz` or `conan-<version>-windows-x86_64.zip`, check it against the `<version>-SHA-256.txt` file of the release, extract it into a folder of the user and add its `bin` folder to `PATH`. Try it before reporting that Conan cannot be installed.
 3. Run `conan profile detect --exist-ok`. It creates the default profile from the compiler of the machine, and does nothing if the profile exists. `conan profile show` prints the profile in use.
 
 ## Add libraries to a project
