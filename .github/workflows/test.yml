@@ -1,0 +1,33 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Catches the Conan changes that break the skill, which Conan's own CI no longer checks
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        conan: ${{ github.event_name == 'schedule' && fromJson('["develop2"]') || fromJson('["2.5.0", "latest", "develop2"]') }}
+    name: Conan ${{ matrix.conan }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Conan ${{ matrix.conan }}
+        run: |
+          case "${{ matrix.conan }}" in
+            latest) pip install pytest conan ;;
+            develop2) pip install pytest git+https://github.com/conan-io/conan.git@develop2 ;;
+            *) pip install pytest "conan==${{ matrix.conan }}" ;;
+          esac
+          conan --version
+      - run: pytest test
