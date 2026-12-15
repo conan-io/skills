@@ -1,6 +1,6 @@
 ---
 name: conan
-description: Conan 2, the C and C++ package manager. Use when a project has a conanfile.txt or conanfile.py, before running conan commands, and when creating a C or C++ project that uses libraries, or adding libraries to one, such as one built with CMake, Meson, MSBuild or Autotools, even if the user does not name a package manager, unless the project already uses another one. Covers conan install with CMakeDeps and CMakeToolchain, CMake presets, profiles, options such as shared libraries, lockfiles, finding versions and prebuilt binaries in ConanCenter, fixing errors such as a missing default profile or a missing prebuilt package, replacing Conan 1 syntax (from conans import, generators = cmake, conanbuildinfo.cmake), creating packages with conan create and test_package, and cross-building.
+description: Conan 2, the C and C++ package manager. Use when a project has a conanfile.txt or conanfile.py, before running conan commands, and when a C or C++ project needs libraries: creating one that uses libraries, adding libraries to one, or making one build when its libraries are missing, such as a project built with CMake, Meson, MSBuild or Autotools, even if the user does not name a package manager, unless the project already uses another one. Covers conan install with CMakeDeps and CMakeToolchain, CMake presets, profiles, options such as shared libraries, lockfiles, finding versions and prebuilt binaries in ConanCenter, fixing errors such as a missing default profile or a missing prebuilt package, replacing Conan 1 syntax (from conans import, generators = cmake, conanbuildinfo.cmake), creating packages with conan create and test_package, and cross-building.
 license: MIT
 compatibility: Requires network access to ConanCenter (center2.conan.io), to PyPI or GitHub releases to install Conan, and to the download sites of the libraries that Conan builds from source.
 ---
@@ -20,7 +20,7 @@ For anything else, read the documentation index at https://docs.conan.io/2/llms.
 ## Before the first command
 
 1. Check the version with `conan --version`. This skill needs Conan 2.5 or later, and marks the features that need a newer one. If the installed Conan is older, ask the user before upgrading it, because upgrading from Conan 1 also means migrating the project. Otherwise, do not upgrade it.
-2. If Conan is missing, install it:
+2. If Conan is missing, install it, also when the task only changes CI, to look up the versions in ConanCenter and build the project locally:
    - If the project pins a version, install that one, in its virtual environment if it has one.
    - Otherwise, use `pipx install conan` or `uv tool install conan`, or run `pip install conan` in a virtual environment created with `python3 -m venv`.
    - If none of these works, for example because `pip` or `ensurepip` is missing, install the executable, which does not need Python. Download the one for the platform from the latest release in https://github.com/conan-io/conan/releases, such as `conan-<version>-linux-x86_64.tgz` or `conan-<version>-windows-x86_64.zip`, check it against the `<version>-SHA-256.txt` file of the release, extract it into a folder of the user and add its `bin` folder to `PATH`. Try it before reporting that Conan cannot be installed.
