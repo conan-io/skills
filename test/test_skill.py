@@ -10,11 +10,10 @@ from conan.cli.cli import Cli
 from conan.cli.command import ConanArgumentParser
 
 _SKILL_FOLDER = os.path.join(os.path.dirname(__file__), "..", "skills", "conan")
-# Commands that no command parser sees: the Conan 1 commands that the skill shows on purpose, to
-# translate them, and "conan --version", which the Cli answers itself
+# The Conan 1 commands that the skill shows on purpose, to translate them
 _UNPARSED_COMMANDS = {"conan profile new default --detect", "conan create . user/channel",
                       "conan user <user> -r <remote> -p <password>",
-                      "conan upload <ref> --all -r <remote>", "conan --version"}
+                      "conan upload <ref> --all -r <remote>"}
 
 
 def _load(path):
@@ -29,7 +28,8 @@ def _skill_commands():
             text = _load(os.path.join(root, f))
             commands.update(re.findall(r"^(conan .+)$", text, re.MULTILINE))
             commands.update(re.findall(r"`(conan [^`]+)`", text))
-    return sorted(commands - _UNPARSED_COMMANDS)
+    # A command without arguments is a name in the prose, and Conan 2.5 rejects "conan new" alone
+    return sorted(c for c in commands - _UNPARSED_COMMANDS if len(c.split()) > 2)
 
 
 @pytest.mark.parametrize("command", _skill_commands())
