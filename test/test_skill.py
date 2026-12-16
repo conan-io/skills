@@ -34,7 +34,6 @@ def _skill_commands():
 
 @pytest.mark.parametrize("command", _skill_commands())
 def test_skill_commands_parse(command, monkeypatch, tmp_path):
-    # Running the commands would need network and real projects, so they are only parsed
     class Parsed(Exception):
         pass
 
