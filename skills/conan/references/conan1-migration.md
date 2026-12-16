@@ -1,6 +1,6 @@
 # Conan 1 to Conan 2
 
-Conan 1 syntax fails in Conan 2. Translate it with this table instead of copying it. For the methods of a recipe that creates a package, such as `self.copy()`, read the table in `recipes.md`.
+Conan 1 syntax fails in Conan 2. Do not copy Conan 1 code as it is. Translate it with this table. For the methods of a recipe that creates a package, such as `self.copy()`, read the table in `recipes.md`.
 
 | Conan 1 | Conan 2 |
 |---|---|
