@@ -23,16 +23,6 @@ Add `-d requires=zlib/1.3.1` to declare a dependency. There are templates for ot
   Then add a `source()` method that calls `get(self, **self.conan_data["sources"][self.version], strip_root=True)` from `conan.tools.files`. The same recipe builds every version listed there.
 - `package_info()` tells consumers what to link. If CMake consumers expect a specific name, set it with `self.cpp_info.set_property("cmake_file_name", "Hello")` and `self.cpp_info.set_property("cmake_target_name", "Hello::Hello")`.
 
-## Conan 1 habits to replace in recipes
-
-| Conan 1 | Conan 2 |
-|---|---|
-| `self.copy("*.h", dst="include")` | `copy(self, "*.h", self.source_folder, os.path.join(self.package_folder, "include"))` from `conan.tools.files` |
-| `tools.get(...)` and `tools.patch(...)` | `get(self, ...)`, `patch(self, ...)` or `apply_conandata_patches(self)` from `conan.tools.files` |
-| `del self.settings.compiler.libcxx` in a C library | `languages = "C"` in the recipe. It removes `compiler.libcxx` and `compiler.cppstd` |
-| `self.build_requires("cmake/...")` | `self.tool_requires("cmake/...")` in `build_requirements()` |
-| `self.cpp_info.names["cmake_find_package"]` | `self.cpp_info.set_property("cmake_file_name", ...)` and `"cmake_target_name"` |
-
 ## Test the package
 
 `conan new` writes a `test_package/` folder, a small project that consumes the package. Its `conanfile.py` requires the package being created with `self.requires(self.tested_reference_str)`, builds an example and runs it in `test()`. Guard the run with `can_run(self)` from `conan.tools.build`, because a cross-built example cannot run on the build machine.

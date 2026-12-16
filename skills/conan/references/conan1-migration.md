@@ -1,6 +1,6 @@
 # Conan 1 to Conan 2
 
-Conan 1 syntax fails in Conan 2. Do not copy Conan 1 code as it is. Translate it with this table. For the methods of a recipe that creates a package, such as `self.copy()`, read the table in `recipes.md`.
+Conan 1 syntax fails in Conan 2. Do not copy Conan 1 code as it is. Translate it with this table.
 
 | Conan 1 | Conan 2 |
 |---|---|
@@ -17,3 +17,8 @@ Conan 1 syntax fails in Conan 2. Do not copy Conan 1 code as it is. Translate it
 | `[imports]` in `conanfile.txt` or `imports()` in `conanfile.py` | Conan 2 does not run them, and gives no error. To copy the shared libraries of the dependencies, run `conan install . --deployer=runtime_deploy --deployer-folder=bin` |
 | `self.deps_cpp_info["zlib"]` | `self.dependencies["zlib"].cpp_info` |
 | `build_requires` or `[build_requires]` | `tool_requires` or `[tool_requires]` |
+| `self.copy("*.h", dst="include")` | `copy(self, "*.h", self.source_folder, os.path.join(self.package_folder, "include"))` from `conan.tools.files` |
+| `tools.get(...)` and `tools.patch(...)` | `get(self, ...)`, `patch(self, ...)` or `apply_conandata_patches(self)` from `conan.tools.files` |
+| `del self.settings.compiler.libcxx` in a C library | `languages = "C"` in the recipe. It removes `compiler.libcxx` and `compiler.cppstd` |
+| `self.build_requires("cmake/...")` | `self.tool_requires("cmake/...")` in `build_requirements()` |
+| `self.cpp_info.names["cmake_find_package"]` | `self.cpp_info.set_property("cmake_file_name", ...)` and `"cmake_target_name"` |
